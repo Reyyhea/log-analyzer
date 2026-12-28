@@ -1,0 +1,19 @@
+====================================
+         PYTHON LOG ANALYZER
+====================================
+
+File: logs/sample.log
+
+TOTAL LOG       : 6
+INFO            : 2
+WARNING         : 2
+ERROR           : 2
+
+SUSPICIOUS ACTIVITY:
+[!] Multiple failed login attempts
+[!] Unauthorized access detected
+
+====================================
+Analysis completed!
+Report saved: reports/report.csv
+====================================
