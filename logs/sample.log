@@ -1,19 +1,8 @@
-====================================
-         PYTHON LOG ANALYZER
-====================================
-
-File: logs/sample.log
-
-TOTAL LOG       : 6
-INFO            : 2
-WARNING         : 2
-ERROR           : 2
-
-SUSPICIOUS ACTIVITY:
-[!] Multiple failed login attempts
-[!] Unauthorized access detected
-
-====================================
-Analysis completed!
-Report saved: reports/report.csv
-====================================
+2026-12-28 08:00:00 INFO Aplikasi dimulai
+2026-12-28 08:00:05 INFO Koneksi database berhasil
+2026-12-28 08:15:42 WARNING Penggunaan memori mencapai 85%
+2026-12-28 08:20:10 ERROR Gagal memproses permintaan pengguna
+2026-12-28 08:21:00 INFO Mencoba ulang permintaan
+2026-12-28 08:21:03 INFO Permintaan berhasil diproses
+ini adalah baris dengan format yang salah
+2026-12-28 09:00:00 WARNING Ruang disk hampir penuh
