@@ -1,5 +1,7 @@
 """Membuat ringkasan hasil analisis log."""
+import csv
 from collections import Counter
+from pathlib import Path
 
 from analyzer import count_by_level, count_logs
 from detector import analyze_risk
@@ -47,3 +49,31 @@ def format_summary(ringkasan):
 
     baris.append(GARIS)
     return "\n".join(baris)
+
+
+def export_txt(ringkasan, path="reports/report.txt"):
+    """Menyimpan tampilan dashboard ke file TXT."""
+    tujuan = Path(path)
+    tujuan.parent.mkdir(parents=True, exist_ok=True)
+    tujuan.write_text(format_summary(ringkasan) + "\n", encoding="utf-8")
+    return tujuan
+
+
+def export_csv(ringkasan, path="reports/report.csv"):
+    """Menyimpan ringkasan dan daftar aktivitas mencurigakan ke file CSV."""
+    tujuan = Path(path)
+    tujuan.parent.mkdir(parents=True, exist_ok=True)
+
+    with tujuan.open("w", newline="", encoding="utf-8") as f:
+        penulis = csv.writer(f)
+        penulis.writerow(["metrik", "nilai"])
+        for kunci in ("file", "total", "info", "warning", "error", "tidak_valid"):
+            penulis.writerow([kunci, ringkasan[kunci]])
+
+        penulis.writerow([])
+        kolom = ["activity", "risk_level", "ip", "attempts", "time", "message"]
+        tabel = csv.DictWriter(f, fieldnames=kolom)
+        tabel.writeheader()
+        tabel.writerows(ringkasan["ancaman"])
+
+    return tujuan
